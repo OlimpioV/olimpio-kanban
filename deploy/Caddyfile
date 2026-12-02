@@ -1,0 +1,6 @@
+# Troque pelo seu dominio (o DNS precisa apontar para a VM).
+# O Caddy obtem e renova o certificado HTTPS sozinho.
+kanban.seudominio.com.br {
+	encode gzip
+	reverse_proxy 127.0.0.1:8080
+}

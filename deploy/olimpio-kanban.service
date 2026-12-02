@@ -1,0 +1,23 @@
+[Unit]
+Description=Olimpio Kanban
+After=network.target
+
+[Service]
+Type=simple
+User=kanban
+WorkingDirectory=/opt/olimpio-kanban
+ExecStart=/usr/bin/node /opt/olimpio-kanban/server.js
+Environment=PORTA=8080
+Environment=HOST=127.0.0.1
+Environment=COOKIE_SEGURO=1
+Restart=on-failure
+RestartSec=3
+# endurecimento basico: o servico so escreve na propria pasta
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/olimpio-kanban/dados
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
